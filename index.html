@@ -470,7 +470,6 @@
     <div class="c-box"><div class="c-num" id="cmi">0</div><div class="c-label">Minutes</div></div>
     <div class="c-box"><div class="c-num" id="cs">0</div><div class="c-label">Seconds</div></div>
   </div>
-  <p class="center sans" style="margin-top:18px; color:#a9788a; font-size:.8rem;">Edit <code>startDate</code> in the code to your real anniversary date ✏️</p>
 </section>
 
 <!-- SECRET MESSAGE -->
@@ -502,19 +501,10 @@
   </div>
 </section>
 
-<!-- PROMISES -->
-<section id="promises">
-  <div class="center">
-    <div class="eyebrow sans">chapter nine</div>
-    <h2 class="sec-title">I Promise To...</h2>
-  </div>
-  <div class="promise-grid" id="promise-grid"></div>
-</section>
-
 <!-- DATE PLANNER -->
 <section id="planner">
   <div class="center">
-    <div class="eyebrow sans">chapter ten</div>
+    <div class="eyebrow sans">chapter nine</div>
     <h2 class="sec-title">Our Date Planner</h2>
     <p class="sec-sub">Let's schedule our next moments together.</p>
   </div>
@@ -523,26 +513,26 @@
       <input type="text" id="pf-title" placeholder="e.g. Movie Night" required>
       <input type="date" id="pf-date" required>
       <select id="pf-type">
-        <option value="movie">🎬 Movie Night</option>
-        <option value="dinner">🍽️ Dinner Date</option>
-        <option value="coffee">☕ Coffee</option>
-        <option value="trip">✈️ Trip</option>
-        <option value="birthday">🎂 Birthday</option>
-        <option value="anniversary">💍 Anniversary</option>
+        <option value="movie">🎬 Movie Date</option>
+        <option value="temple">🛕 Temple Visit</option>
+        <option value="activitypark">🎢 Activity Park</option>
+        <option value="cafe">☕ Cafe Date</option>
+        <option value="airbnb">🏡 Airbnb</option>
+        <option value="hangout">🎈 Hangout</option>
         <option value="other">❤️ Other</option>
       </select>
       <button type="submit">Add Date</button>
     </form>
     <div id="reminder-card"></div>
     <div class="planner-list" id="planner-list"></div>
-    <p class="plan-note">Plans are kept for this session — reopen and add your real dates anytime.</p>
+    <p class="plan-note">Your plans are saved right here, even after you refresh.</p>
   </div>
 </section>
 
 <!-- HER THOUGHTS -->
 <section id="thoughts">
   <div class="center">
-    <div class="eyebrow sans">chapter eleven</div>
+    <div class="eyebrow sans">chapter ten</div>
     <h2 class="sec-title">Your Turn, Love</h2>
     <p class="sec-sub">Write down whatever's on your mind about us — I'll be reading every word. 🥹</p>
   </div>
@@ -580,7 +570,7 @@
     <div class="mp-art">♪</div>
     <div class="mp-info">
       <div class="t">Our Song</div>
-      <div class="a">Add your song in /public/music/</div>
+      <div class="a">Tap to play</div>
       <div class="mp-bar"><div class="mp-bar-fill" id="mp-fill"></div></div>
     </div>
   </div>
@@ -616,21 +606,15 @@ const timelineData = [
 
 const reasons = ["Your Smile","Your Kindness","Your Eyes","Your Support","Your Laugh","Your Care","Your Voice","Your Patience","Your Strength","Your Honesty","Your Hugs","Your Humor","Your Ambition","Your Empathy","Your Cooking","Your Confidence","Your Warmth","Your Random Texts","Your Loyalty","Just You"];
 
-const promises = [
-  {ic:"🤝", t:"Always Support You", d:"In every dream, every setback, every 3am worry."},
-  {ic:"🙏", t:"Always Respect You", d:"Your feelings, your choices, your space."},
-  {ic:"🏡", t:"Always Stay", d:"Through the ordinary days, not just the exciting ones."},
-  {ic:"👂", t:"Always Listen", d:"Even when I don't have the perfect answer."},
-  {ic:"😂", t:"Always Make You Laugh", d:"Bad jokes included, forever."},
-  {ic:"💌", t:"Always Choose You", d:"Again and again, every single day."},
-];
-
 const quotes = ["You are my favorite notification.","You are my safest place.","I found home in you.","You make ordinary moments unforgettable.","Forever isn't enough with you.","Every love story is beautiful, but ours is my favorite.","In your eyes, I found my home.","You're the reason I believe in forever.","My heart smiles the moment I think of you.","Loving you is the easiest thing I've ever done."];
 
 const quizData = [
-  {q:"What's my favorite color?", opts:["Pink","Blue","Black","Green"], correct:0},
-  {q:"Where did we first meet?", opts:["College","Through friends","Online","Coffee shop"], correct:1},
-  {q:"What's our favorite food to share?", opts:["Pizza","Momos","Biryani","Ice cream"], correct:2},
+  {q:"Where did we first meet?", opts:["College","Office","Online","Coffee shop"], correct:1},
+  {q:"Where did our first real conversation happen?", opts:["Instagram","WhatsApp","LinkedIn","Facebook"], correct:2},
+  {q:"What color shirt was I wearing when we first met?", opts:["Pista Green","White","Black","Grey"], correct:0},
+  {q:"Where did we go on our first meet-up?", opts:["India Gate","Lodhi Garden","Mandi House then CP","Connaught Place only"], correct:2},
+  {q:"What's our favorite after-office spot?", opts:["Rajiv Chowk","Supreme Court metro station","Kashmere Gate","AIIMS"], correct:1},
+  {q:"What's my nickname for you?", opts:["Jalebi","Laddoo","Bal Mithai","Barfi"], correct:2},
 ];
 
 const SECRET_PASSWORD = "balmithai"; // her nickname
@@ -856,37 +840,49 @@ function renderQuiz(){
 }
 renderQuiz();
 
-/* ============ PROMISES ============ */
-const pg = document.getElementById('promise-grid');
-promises.forEach(p => {
-  const c = document.createElement('div');
-  c.className='promise-card glass';
-  c.innerHTML = `<div class="ic">${p.ic}</div><h3>${p.t}</h3><p>${p.d}</p>`;
-  pg.appendChild(c);
-});
-
 /* ============ DATE PLANNER ============ */
 const typeMeta = {
-  movie: {ic:"🎬", label:"Movie Night"},
-  dinner: {ic:"🍽️", label:"Dinner Date"},
-  coffee: {ic:"☕", label:"Coffee"},
-  trip: {ic:"✈️", label:"Trip"},
-  birthday: {ic:"🎂", label:"Birthday"},
-  anniversary: {ic:"💍", label:"Anniversary"},
+  movie: {ic:"🎬", label:"Movie Date"},
+  temple: {ic:"🛕", label:"Temple Visit"},
+  activitypark: {ic:"🎢", label:"Activity Park"},
+  cafe: {ic:"☕", label:"Cafe Date"},
+  airbnb: {ic:"🏡", label:"Airbnb"},
+  hangout: {ic:"🎈", label:"Hangout"},
   other: {ic:"❤️", label:"Other"},
 };
 
-// seed with a couple of sample upcoming plans — edit or delete these freely in the UI
+// seed with a couple of sample upcoming plans — feel free to delete these from the UI
 function daysFromNow(n){
   const d = new Date(); d.setDate(d.getDate()+n);
   return d.toISOString().slice(0,10);
 }
-let plannerDates = [
-  {id:1, title:"Coffee Date", date:daysFromNow(3), type:"coffee"},
-  {id:2, title:"Movie Night", date:daysFromNow(9), type:"movie"},
-  {id:3, title:"Our Anniversary", date:daysFromNow(40), type:"anniversary"},
+const defaultPlannerDates = [
+  {id:1, title:"Cafe Date", date:daysFromNow(3), type:"cafe"},
+  {id:2, title:"Movie Date", date:daysFromNow(9), type:"movie"},
+  {id:3, title:"Temple Visit", date:daysFromNow(20), type:"temple"},
 ];
-let plannerIdSeed = 4;
+
+function loadPlannerState(){
+  try{
+    const raw = localStorage.getItem('hgd_plannerDates');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const seed = parseInt(localStorage.getItem('hgd_plannerIdSeed') || '4', 10);
+      return {dates: parsed, seed};
+    }
+  }catch(err){ /* localStorage unavailable, fall back to defaults */ }
+  return {dates: defaultPlannerDates, seed: 4};
+}
+function savePlannerState(){
+  try{
+    localStorage.setItem('hgd_plannerDates', JSON.stringify(plannerDates));
+    localStorage.setItem('hgd_plannerIdSeed', String(plannerIdSeed));
+  }catch(err){ /* storage unavailable, changes just won't persist */ }
+}
+
+const _plannerInit = loadPlannerState();
+let plannerDates = _plannerInit.dates;
+let plannerIdSeed = _plannerInit.seed;
 
 function fmtDate(iso){
   const d = new Date(iso+'T00:00:00');
@@ -946,6 +942,7 @@ function renderPlanner(){
 
 function deletePlan(id){
   plannerDates = plannerDates.filter(p => p.id !== id);
+  savePlannerState();
   renderPlanner();
 }
 
@@ -956,6 +953,7 @@ document.getElementById('planner-form').addEventListener('submit', function(e){
   const type = document.getElementById('pf-type').value;
   if(!title || !date) return;
   plannerDates.push({id: plannerIdSeed++, title, date, type});
+  savePlannerState();
   this.reset();
   renderPlanner();
 });
@@ -963,10 +961,31 @@ document.getElementById('planner-form').addEventListener('submit', function(e){
 renderPlanner();
 
 /* ============ HER THOUGHTS WALL ============ */
-let thoughts = [
+const defaultThoughts = [
   {id:1, text:"I still think about the day we met by the trees — I knew you were something special.", name:"Her", date: new Date().toISOString()},
 ];
-let thoughtIdSeed = 2;
+
+function loadThoughtsState(){
+  try{
+    const raw = localStorage.getItem('hgd_thoughts');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const seed = parseInt(localStorage.getItem('hgd_thoughtIdSeed') || '2', 10);
+      return {list: parsed, seed};
+    }
+  }catch(err){ /* localStorage unavailable, fall back to defaults */ }
+  return {list: defaultThoughts, seed: 2};
+}
+function saveThoughtsState(){
+  try{
+    localStorage.setItem('hgd_thoughts', JSON.stringify(thoughts));
+    localStorage.setItem('hgd_thoughtIdSeed', String(thoughtIdSeed));
+  }catch(err){ /* storage unavailable, changes just won't persist */ }
+}
+
+const _thoughtsInit = loadThoughtsState();
+let thoughts = _thoughtsInit.list;
+let thoughtIdSeed = _thoughtsInit.seed;
 
 function timeAgo(iso){
   const diff = (Date.now() - new Date(iso).getTime())/1000;
@@ -998,6 +1017,7 @@ function renderThoughts(){
 
 function deleteThought(id){
   thoughts = thoughts.filter(t => t.id !== id);
+  saveThoughtsState();
   renderThoughts();
 }
 
@@ -1007,6 +1027,7 @@ document.getElementById('thought-form').addEventListener('submit', function(e){
   const name = document.getElementById('tf-name').value.trim();
   if(!text) return;
   thoughts.push({id: thoughtIdSeed++, text, name, date: new Date().toISOString()});
+  saveThoughtsState();
   this.reset();
   renderThoughts();
 });
